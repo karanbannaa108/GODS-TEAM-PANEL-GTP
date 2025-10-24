@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login Panel — Forced Credentials</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Poppins,Inter,sans-serif}
+    body{
+      display:flex;align-items:center;justify-content:center;min-height:100vh;
+      background:linear-gradient(135deg,#5b9df9,#a47be6,#ff8373);
+      padding:24px;
+    }
+    .login-container{
+      width:360px;max-width:95%;background:rgba(255,255,255,0.15);
+      border-radius:16px;padding:36px 28px;text-align:center;backdrop-filter:blur(8px);
+      box-shadow:0 8px 30px rgba(0,0,0,0.2);
+    }
+    .avatar{width:110px;height:110px;margin:0 auto 18px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .avatar img{width:70%;height:70%}
+    .login-form input{width:100%;padding:12px 16px;margin:10px 0;border-radius:999px;border:none;outline:none;font-size:15px;background:#fff}
+    .login-form button{width:100%;padding:12px;border-radius:999px;border:none;background:#222;color:#fff;font-weight:600;cursor:pointer;margin-top:12px}
+    .actions{display:flex;gap:10px;justify-content:center;margin-top:10px}
+    .actions button{padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:500}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45)}
+    .modal .card{background:#fff;padding:18px;border-radius:12px;min-width:320px;max-width:95%}
+    .modal h3{margin-bottom:8px}
+    .modal input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ddd}
+    .modal .row{display:flex;gap:8px}
+    .small{font-size:12px;color:#666;margin-top:8px}
+    /* Hide admin and debug controls */
+    #adminBtn, #resetBtn, .hide-on-page { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="avatar">
+      <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="avatar">
+    </div>
+    <form class="login-form" autocomplete="off">
+      <input type="text" placeholder="Username" required id="username" />
+      <input type="password" placeholder="Password" required id="password" />
+      <button type="submit">Login</button>
+    </form>
+    <div class="actions">
+      <button id="adminBtn">Admin</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+    <div class="hide-on-page">Hidden</div>
+  </div>
+
+  <!-- Admin Modal (hidden trigger) -->
+  <div class="modal" id="adminModal">
+    <div class="card">
+      <h3 id="adminTitle">Admin</h3>
+      <div id="adminBody"></div>
+    </div>
+  </div>
+
+<script>
+/*
+  Forced credentials version
+  On every page load this script will set the demo credentials in localStorage so they are available.
+  Username: GODS_PANEL
+  Password: Karan@Suraj56
+  These are NOT displayed on the page.
+*/
+
+(function forceCredentials(){
+  try {
+    // Set credentials every load (overwrites any previous)
+    localStorage.setItem('demo_user', 'GODS_PANEL');
+    localStorage.setItem('demo_pass', 'Karan@Suraj56');
+    // Optionally, do NOT autofill fields to keep inputs clean for user
+  } catch(e){ console.warn('Could not set credentials:', e); }
+})();
+
+// Admin modal remains but hidden; functions included for completeness (not necessary here)
+// Simple login flow
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+});
+
+document.querySelector('.login-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value;
+  const storedU = localStorage.getItem('demo_user');
+  const storedP = localStorage.getItem('demo_pass');
+  if(u === storedU && p === storedP){
+    // Successful login — same tab redirect
+    window.location.href = 'https://t.me/godsteampanel';
+  } else {
+    alert('Invalid username or password.');
+  }
+});
+</script>
+</body>
+</html>
